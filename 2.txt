@@ -1,0 +1,24 @@
+№2
+function ipv4Parser(ip, mask){
+    let ipParts = ip.split('.');
+    let ip1 = parseInt(ipParts[0]);
+    let ip2 = parseInt(ipParts[1]);
+    let ip3 = parseInt(ipParts[2]);
+    let ip4 = parseInt(ipParts[3]);
+    let maskParts = mask.split('.');
+    let mask1 = parseInt(maskParts[0]);
+    let mask2 = parseInt(maskParts[1]);
+    let mask3 = parseInt(maskParts[2]);
+    let mask4 = parseInt(maskParts[3]);
+    let network1 = ip1 & mask1;
+    let network2 = ip2 & mask2;
+    let network3 = ip3 & mask3;
+    let network4 = ip4 & mask4;
+    let host1 = ip1 - network1;
+    let host2 = ip2 - network2;
+    let host3 = ip3 - network3;
+    let host4 = ip4 - network4;
+    let networkBlock = network1 + '.' + network2 + '.' + network3 + '.' + network4;
+    let hostIdentifier = host1 + '.' + host2 + '.' + host3 + '.' + host4;  
+    return [networkBlock, hostIdentifier];
+}

@@ -1,0 +1,14 @@
+№1
+function hasTwoCubeSums(n) {
+  const maxRoot = Math.floor(Math.cbrt(n));
+  let count = 0;
+  for (let a = 1; a <= maxRoot; a++) {
+    for (let b = a + 1; b <= maxRoot; b++) {
+      if (a**3 + b**3 === n) {
+        count++;
+        if (count === 2) return true;
+      }
+    }
+  }
+  return false;
+}

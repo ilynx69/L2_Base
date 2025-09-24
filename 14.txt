@@ -1,0 +1,8 @@
+№14
+function isCircleSorted(arr) {
+  let cot = 0;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] > arr[(i + 1) % arr.length]) cot++;
+  }
+  return cot <= 1;
+}

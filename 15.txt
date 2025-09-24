@@ -1,0 +1,26 @@
+№15
+function howManyTimes(time1, time2) {
+    let start = new Date(time1);
+    let end = new Date(time2);
+    let total = 0;
+    let T = new Date(start);
+    T.setMinutes(0, 0, 0);
+    while (T < end) {
+        let hour24 = T.getHours();
+        let H = hour24 % 12;
+        if (H === 0) H = 12;
+        let strikeEnd = new Date(T.getTime() + H * 1000);
+        let low = new Date(Math.max(T.getTime(), start.getTime()));
+        let high = new Date(Math.min(strikeEnd.getTime(), end.getTime()));
+        if (low < high) {
+            let diffMs = high.getTime() - low.getTime();
+            total += diffMs / 1000;
+        }
+        let halfHour = new Date(T.getTime() + 30 * 60 * 1000);
+        if (halfHour >= start && halfHour < end) {
+            total++;
+        } 
+        T.setHours(T.getHours() + 1);
+    }
+    return total;
+}
